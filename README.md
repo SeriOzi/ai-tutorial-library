@@ -1,18 +1,22 @@
 # AI Tutorial Library
 
-A skill for Claude and ChatGPT-style assistants that helps you **organize a
-folder of AI courses, browse it with a searchable dashboard, and get coached on
-what to learn next**.
+**Find any course in your library in seconds, and know what to learn next.**
 
-- **Library setup**: a simple folder convention (one subfolder per course).
-- **Course-finder dashboard**: search, tags, filters, folder sizes, stars,
-  notes, "Surprise me", duplicate flags. One offline HTML file, no server.
-- **Learning coach**: a staged AI roadmap, a plan sized to your weekly time,
-  and an optional progress profile you own.
+A skill for Claude and ChatGPT-style assistants (plus a plain Python script that works without any AI) that organizes a folder of courses, builds a searchable dashboard, and coaches you through an AI learning path.
 
-Works for any subject, not only AI.
+**[Open the live demo](https://seriozi.github.io/ai-tutorial-library/)** (sample data, nothing to install)
 
-> This repo contains the system, not courses. Never publish paid course files.
+![Course-finder dashboard](assets/dashboard.png)
+
+## What you get
+
+- **Course-finder dashboard:** one offline HTML file with search, categories and tags, date and size filters, stars, personal notes, "Surprise me", duplicate flags and CSV export. No server, no account.
+- **Library setup:** a simple folder convention (one subfolder per course) the assistant can set up with you.
+- **Learning coach:** a staged AI roadmap, a plan sized to your weekly time, and an optional progress profile you own.
+
+Works for any subject, not only AI. Use it for courses and tutorials you own or are licensed to use; this repo contains the system, never course files.
+
+![Searching the dashboard](assets/dashboard-search.png)
 
 ## Install
 

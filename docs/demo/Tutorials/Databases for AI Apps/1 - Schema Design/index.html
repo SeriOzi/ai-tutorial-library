@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1 - Schema Design</title>
+  <style>
+    :root { color-scheme: light dark; --bg:#101218; --surface:#191d27; --surface2:#222838; --text:#f0f3fa; --muted:#aeb7c7; --line:#343c4e; --accent:#84a9ff; }
+    @media (prefers-color-scheme: light) { :root { --bg:#f5f7fb; --surface:#fff; --surface2:#eef2f8; --text:#182033; --muted:#536078; --line:#d5dbea; --accent:#285ec9; } }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { max-width:1180px; margin:auto; padding:28px 20px 48px; }
+    a { color:inherit; text-decoration:none; } a:hover { color:var(--accent); text-decoration:underline; }
+    .crumbs { color:var(--muted); margin:0 0 16px; }
+    .crumbs a { color:var(--accent); } .crumbs a:hover { text-decoration:underline; }
+    h1 { font-size:1.55rem; margin:0 0 4px; overflow-wrap:anywhere; }
+    .subtitle, .status { color:var(--muted); margin:0 0 18px; }
+    input { width:100%; padding:13px 15px; border:1px solid var(--line); border-radius:10px; background:var(--surface); color:var(--text); font:inherit; }
+    ul { list-style:none; margin:16px 0 0; padding:0; background:var(--surface); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+    li { border-top:1px solid var(--line); } li:first-child { border-top:0; }
+    .item { display:flex; gap:14px; align-items:center; padding:11px 14px; }
+    .icon { color:var(--accent); min-width:3.2rem; text-align:center; } .name { flex:1; overflow-wrap:anywhere; }
+    .meta { color:var(--muted); font-size:.85rem; text-align:right; white-space:nowrap; }
+    .empty { color:var(--muted); padding:16px 0; }
+    @media (max-width:640px) { .item { align-items:flex-start; } .meta { white-space:normal; max-width:9rem; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="crumbs"><a href="https://seriozi.github.io/ai-tutorial-library/demo/Tutorials/course-finder.html">&larr; All courses</a> &rsaquo; <a href="https://seriozi.github.io/ai-tutorial-library/demo/Tutorials/Databases%20for%20AI%20Apps/course-home.html">Databases for AI Apps</a></p>
+    <h1>1 - Schema Design</h1>
+    <p class="subtitle">Section contents</p>
+    <input id="search" type="search" placeholder="Search this section..." autocomplete="off">
+    <p id="status" class="status"></p>
+    <ul id="items" aria-label="Section contents"></ul>
+  </main>
+  <script>
+    const items = [{"name":"01 - Schema Design part 1.mp4","kind":"File","path":"/demo/Tutorials/Databases for AI Apps/1 - Schema Design/01 - Schema Design part 1.mp4","size":"20.3 KB","modified":"2026-12-21 11:16"}];
+    const search = document.getElementById('search');
+    const list = document.getElementById('items');
+    const status = document.getElementById('status');
+    const esc = value => String(value).replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+    const encodePath = path => 'https://seriozi.github.io/ai-tutorial-library' + path.replace(/\\/g, '/').split('/').map(encodeURIComponent).join('/');
+    function render() {
+      const query = search.value.trim().toLowerCase();
+      const matched = items.filter(item => item.name.toLowerCase().includes(query));
+      status.textContent = `${matched.length} of ${items.length} items - Last updated: 2026-12-21 11:16`;
+      list.innerHTML = matched.map(item => `<li><a class="item" href="${encodePath(item.path)}"><span class="icon" aria-hidden="true">${item.kind === 'Folder' ? '[DIR]' : '[FILE]'}</span><span class="name">${esc(item.name)}</span><span class="meta">${esc(item.kind)}${item.size ? ' - ' + esc(item.size) : ''}<br>${esc(item.modified)}</span></a></li>`).join('') || '<li class="empty">No matching items.</li>';
+    }
+    search.addEventListener('input', render);
+    render();
+  </script>
+</body>
+</html>
