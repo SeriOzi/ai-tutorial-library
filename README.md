@@ -8,6 +8,17 @@ A skill for Claude and ChatGPT-style assistants (plus a plain Python script that
 
 ![Course-finder dashboard](assets/dashboard.png)
 
+## Try it in 60 seconds
+
+No install needed:
+
+1. Open [`chat-versions/paste-prompt.md`](chat-versions/paste-prompt.md), copy the prompt, and paste it into Claude, ChatGPT or any assistant.
+2. Answer its six questions.
+3. You get a plan sized to your weekly time, with a skip list.
+
+Prefer a reusable setup? Install the skill below in Claude, or build a ChatGPT
+version with [`chat-versions/custom-gpt.md`](chat-versions/custom-gpt.md).
+
 ## What you get
 
 - **Course-finder dashboard:** one offline HTML file with search, categories and tags, date and size filters, stars, personal notes, "Surprise me", duplicate flags and CSV export. No server, no account.
@@ -65,6 +76,7 @@ skills/ai-tutorial-library/
   references/           library setup, dashboard, coach, roadmap
   scripts/              build_dashboard.py + HTML templates
   examples/             sample courses.json, learner profile
+chat-versions/          paste-in prompt and Custom GPT setup
 ```
 
 ## License
