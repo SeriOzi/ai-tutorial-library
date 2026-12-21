@@ -1,0 +1,32 @@
+[
+  {
+    "category": "Cooking Techniques & Fundamentals",
+    "name": "Knife Skills for Home Cooks",
+    "tags": ["Cooking Techniques & Fundamentals", "Knife Skills"]
+  },
+  {
+    "category": "Cooking Techniques & Fundamentals",
+    "name": "Grilling and BBQ Techniques",
+    "tags": ["Cooking Techniques & Fundamentals", "Grilling & BBQ"]
+  },
+  {
+    "category": "Baking & Bread",
+    "name": "Sourdough Bread Baking Masterclass",
+    "tags": ["Baking & Bread", "Sourdough"]
+  },
+  {
+    "category": "Baking & Bread",
+    "name": "Sourdough Bread Baking Complete Course",
+    "tags": ["Baking & Bread", "Sourdough"]
+  },
+  {
+    "category": "World Cuisines",
+    "name": "Italian Pasta from Scratch",
+    "tags": ["World Cuisines", "Italian", "Pasta"]
+  },
+  {
+    "category": "Business & Career",
+    "name": "Restaurant Business Fundamentals for Chefs",
+    "tags": ["Business & Career"]
+  }
+]
