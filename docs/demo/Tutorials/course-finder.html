@@ -1,0 +1,1122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Tutorials - Course Finder</title>
+  <style>
+    :root { color-scheme:dark; --bg:#0d0f16; --surface:#161a24; --surface2:#1e2330; --surface3:#252c3d; --text:#f0f3fa; --muted:#9aa5b8; --line:#2c3345; --accent:#7c9dff; --accent-soft:#7c9dff22; --good:#5fd6a0; --good-soft:#5fd6a022; --warn:#f2b84b; --warn-soft:#f2b84b22; --bad:#ff7d7d; --bad-soft:#ff7d7d22; }
+    @media (prefers-color-scheme: light) { :root { color-scheme:light; --bg:#f3f5fa; --surface:#fff; --surface2:#eef1f8; --surface3:#e4e9f4; --text:#182033; --muted:#5a6580; --line:#dbe1ef; --accent:#3d63d6; --accent-soft:#3d63d61a; --good:#1f9a6b; --good-soft:#1f9a6b1a; --warn:#a9720c; --warn-soft:#a9720c1a; --bad:#c53a3a; --bad-soft:#c53a3a1a; } }
+    :root[data-theme="dark"]  { color-scheme:dark;  --bg:#0d0f16; --surface:#161a24; --surface2:#1e2330; --surface3:#252c3d; --text:#f0f3fa; --muted:#9aa5b8; --line:#2c3345; --accent:#7c9dff; --accent-soft:#7c9dff22; --good:#5fd6a0; --good-soft:#5fd6a022; --warn:#f2b84b; --warn-soft:#f2b84b22; --bad:#ff7d7d; --bad-soft:#ff7d7d22; }
+    :root[data-theme="light"] { color-scheme:light; --bg:#f3f5fa; --surface:#fff; --surface2:#eef1f8; --surface3:#e4e9f4; --text:#182033; --muted:#5a6580; --line:#dbe1ef; --accent:#3d63d6; --accent-soft:#3d63d61a; --good:#1f9a6b; --good-soft:#1f9a6b1a; --warn:#a9720c; --warn-soft:#a9720c1a; --bad:#c53a3a; --bad-soft:#c53a3a1a; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; }
+
+    .topbar { position:sticky; top:0; z-index:20; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 24px; background:var(--surface); border-bottom:1px solid var(--line); }
+    .topbar h1 { font-size:1.15rem; margin:0; }
+    .topbar .sub { color:var(--muted); font-size:.8rem; }
+    #theme { border:1px solid var(--line); border-radius:999px; background:var(--surface2); color:var(--text); padding:7px 14px; cursor:pointer; font:inherit; font-size:.82rem; }
+    #theme:hover { border-color:var(--accent); }
+
+    .stats { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; padding:18px 24px 4px; max-width:1440px; margin:0 auto; }
+    .stat { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+    .stat .num { font-size:1.5rem; font-weight:700; color:var(--accent); }
+    .stat .lbl { color:var(--muted); font-size:.78rem; margin-top:2px; }
+
+    .layout { display:grid; grid-template-columns:280px 1fr; gap:18px; max-width:1440px; margin:0 auto; padding:18px 24px 48px; align-items:start; }
+
+    .sidebar { position:sticky; top:70px; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:14px; max-height:calc(100vh - 90px); overflow:auto; }
+    .sidebar h2 { font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0 0 8px; }
+    input#search { width:100%; padding:11px 13px; border:1px solid var(--line); border-radius:10px; background:var(--surface2); color:var(--text); font:inherit; }
+    input[type="date"] { width:100%; min-width:0; border:1px solid var(--line); border-radius:8px; background:var(--surface2); color:var(--text); padding:6px 4px; font:inherit; font-size:.76rem; }
+    select { width:100%; border:1px solid var(--line); border-radius:8px; background:var(--surface2); color:var(--text); padding:7px 9px; font:inherit; font-size:.85rem; cursor:pointer; }
+    .field { display:flex; flex-direction:column; gap:5px; }
+    .field label { color:var(--muted); font-size:.78rem; }
+    .field-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:3px; }
+    .field-head h2 { margin:0; }
+    .glossary-link { width:20px; height:20px; padding:0; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.72rem; line-height:1; color:var(--muted); }
+    .glossary-link:hover { color:var(--accent); border-color:var(--accent); }
+    .daterow { display:flex; gap:6px; }
+    .daterow .field { flex:1; min-width:0; }
+    .seg { display:flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; flex-wrap:wrap; }
+    .seg button { flex:1; border:0; border-radius:0; padding:7px 4px; font-size:.78rem; white-space:nowrap; }
+    .seg button + button { border-left:1px solid var(--line); }
+    .quickdates { display:flex; flex-wrap:wrap; gap:6px; }
+    .quickdates button { font-size:.76rem; padding:4px 9px; }
+    .sizeslider { position:relative; height:28px; margin:10px 0 0; }
+    .sizeslider-track { position:absolute; top:11px; left:0; right:0; height:6px; border-radius:999px; background:var(--surface3); }
+    .sizeslider-range { position:absolute; top:11px; height:6px; border-radius:999px; background:var(--accent); }
+    .sizeslider input[type="range"] { position:absolute; left:0; right:0; top:0; width:100%; height:28px; margin:0; background:transparent; -webkit-appearance:none; appearance:none; pointer-events:none; }
+    .sizeslider input[type="range"]::-webkit-slider-runnable-track { -webkit-appearance:none; background:transparent; height:28px; }
+    .sizeslider input[type="range"]::-moz-range-track { background:transparent; height:28px; border:0; }
+    .sizeslider input[type="range"]::-webkit-slider-thumb { -webkit-appearance:none; pointer-events:auto; width:16px; height:16px; margin-top:6px; border-radius:50%; background:var(--accent); border:2px solid var(--surface); cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,.4); }
+    .sizeslider input[type="range"]::-moz-range-thumb { pointer-events:auto; width:16px; height:16px; border-radius:50%; background:var(--accent); border:2px solid var(--surface); cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,.4); }
+    .sizeslider-labels { display:flex; justify-content:space-between; color:var(--muted); font-size:.78rem; margin-top:4px; }
+    .togglerow { display:flex; flex-wrap:wrap; gap:6px; }
+
+    button { border:1px solid var(--line); border-radius:999px; background:var(--surface2); color:var(--text); padding:6px 11px; cursor:pointer; font:inherit; font-size:.83rem; }
+    button:hover { border-color:var(--accent); }
+    button.active { background:var(--accent); border-color:var(--accent); color:#0d0f16; font-weight:600; }
+    .linklike { border:0; background:none; color:var(--muted); text-decoration:underline; padding:0; font-size:.78rem; cursor:pointer; }
+    .linklike:hover { color:var(--accent); }
+    .backuprow { display:flex; flex-wrap:wrap; gap:10px 14px; margin-top:10px; }
+    .importlabel { display:inline-block; }
+    .recentblock { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:14px; }
+    .recentblock .rlabel { color:var(--muted); font-size:.78rem; }
+    .recentblock .rchip { display:inline-flex; align-items:center; gap:2px; background:var(--surface2); border:1px solid var(--line); border-radius:999px; padding:5px 6px 5px 12px; font-size:.8rem; transition:border-color .15s; }
+    .recentblock .rchip:hover { border-color:var(--accent); }
+    .recentblock .rchip a { color:var(--text); text-decoration:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:200px; }
+    .recentblock .rchip a:hover { color:var(--accent); }
+    .recentblock .rremove { border:0; background:none; color:var(--muted); cursor:pointer; padding:2px 6px; font-size:.9rem; line-height:1; border-radius:999px; opacity:0; transition:opacity .15s, color .15s, background .15s; }
+    .recentblock .rchip:hover .rremove { opacity:1; }
+    .recentblock .rremove:hover { color:var(--bad); background:var(--bad-soft); }
+    .activefilters { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
+    .activefilters .fchip { display:inline-flex; align-items:center; gap:2px; background:var(--accent-soft); border:1px solid var(--accent); color:var(--accent); border-radius:999px; padding:4px 4px 4px 10px; font-size:.76rem; }
+    .activefilters .fchip button { border:0; background:none; color:inherit; cursor:pointer; padding:2px 6px; font-size:.85rem; line-height:1; border-radius:999px; }
+    .activefilters .fchip button:hover { color:var(--bad); }
+
+    .catlist { display:flex; flex-direction:column; gap:4px; }
+    .catlist button { width:100%; display:flex; justify-content:space-between; align-items:center; border-radius:8px; text-align:left; padding:8px 10px; background:transparent; border:1px solid transparent; }
+    .catlist button:hover { background:var(--surface2); }
+    .catlist button.active { background:var(--accent-soft); border-color:var(--accent); color:var(--accent); font-weight:600; }
+    .catlist .dot { width:8px; height:8px; border-radius:50%; display:inline-block; margin-right:8px; flex:none; }
+    .catlist .cname { display:flex; align-items:center; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .catlist .ccount { color:var(--muted); font-size:.76rem; }
+    .catlist button.active .ccount { color:var(--accent); }
+
+    .tagcloud { display:flex; flex-wrap:wrap; gap:6px; max-height:220px; overflow:auto; padding-right:2px; }
+    .tagcloud button { font-size:.78rem; padding:4px 9px; }
+    .tag-count { color:var(--accent); font-weight:700; }
+    button.active .tag-count { color:inherit; }
+    .moretags-toggle { width:100%; margin-top:6px; font-size:.78rem; background:transparent; border-style:dashed; color:var(--muted); }
+
+    #clear { width:100%; }
+
+    .main-head { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap; }
+    .status { color:var(--muted); font-size:.88rem; }
+    .main-actions { display:flex; gap:8px; flex-wrap:wrap; }
+
+    .catcard { background:var(--surface); border:1px solid var(--line); border-radius:14px; margin:0 0 14px; overflow:hidden; border-left:4px solid var(--accent); scroll-margin-top:80px; }
+    .catcard summary { cursor:pointer; padding:14px 16px; font-weight:650; display:flex; align-items:center; gap:10px; list-style:none; }
+    .catcard summary::-webkit-details-marker { display:none; }
+    .catcard summary .catname { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .catcard summary .arrow { color:var(--muted); transition:transform .15s; font-size:.8rem; width:1em; text-align:center; flex:none; }
+    .catcard[open] summary .arrow { transform:rotate(90deg); }
+    .catcard .count { color:var(--muted); font-weight:400; font-size:.82rem; min-width:3.4em; text-align:right; font-variant-numeric:tabular-nums; flex:none; }
+
+    ul.courses { list-style:none; margin:0; padding:0 14px 12px; }
+    ul.courses li { border-top:1px solid var(--line); padding:10px 4px; scroll-margin-top:80px; }
+    ul.courses li.flash { animation:flash 1.6s ease; }
+    @keyframes flash { 0%,100% { background:transparent; } 25%,75% { background:var(--accent-soft); } }
+    .course { display:flex; gap:12px; justify-content:space-between; align-items:flex-start; }
+    .name-row { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+    .name { font-weight:520; }
+    .name mark { background:var(--accent-soft); color:var(--accent); padding:0 2px; border-radius:3px; }
+    .added { color:var(--muted); font-size:.76rem; margin-top:2px; }
+    .newpill { background:var(--good-soft); color:var(--good); border-radius:999px; padding:1px 8px; font-size:.7rem; font-weight:700; letter-spacing:.03em; text-transform:uppercase; }
+    .duppill { background:var(--warn-soft); color:var(--warn); border-radius:999px; padding:1px 8px; font-size:.7rem; font-weight:700; letter-spacing:.02em; cursor:help; }
+    .brokenpill { background:var(--bad-soft); color:var(--bad); border-radius:999px; padding:1px 8px; font-size:.7rem; font-weight:700; }
+    .starbtn { border:0; background:none; padding:0 2px; font-size:1rem; line-height:1; color:var(--muted); cursor:pointer; }
+    .starbtn.active { color:var(--warn); }
+    .folderbtn { border:0; background:none; padding:0 2px; line-height:1; color:#f2b84b; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; }
+    .folderbtn:hover { opacity:.7; }
+    .folderbtn svg { display:block; }
+    .folderbtn.copied { color:var(--good, #5fd6a0); }
+    .notebtn { border:0; background:none; padding:0 2px; line-height:1; color:var(--muted); cursor:pointer; display:inline-flex; align-items:center; }
+    .notebtn:hover { opacity:.7; }
+    .notebtn.has-note { color:var(--warn); }
+    .notebox { margin-top:8px; }
+    .noteinput { width:100%; min-height:52px; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--surface2); color:var(--text); font:inherit; font-size:.82rem; resize:vertical; }
+    .noteinput:focus { outline:2px solid var(--accent); outline-offset:1px; }
+    .descbtn { border:0; background:none; padding:0 2px; line-height:1; color:var(--muted); cursor:pointer; display:inline-flex; align-items:center; }
+    .descbtn:hover { opacity:.7; color:var(--accent); }
+    .descbox { margin-top:8px; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--surface2); font-size:.82rem; color:var(--text); opacity:.9; line-height:1.45; }
+    .tags { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:5px; }
+    .tag { color:var(--muted); font-size:.78rem; background:var(--surface3); border-radius:999px; padding:2px 7px; white-space:nowrap; cursor:pointer; border:none; }
+    .tag:hover { color:var(--accent); }
+    a { color:inherit; text-decoration:none; } a:hover { color:var(--accent); text-decoration:underline; }
+    .empty { color:var(--muted); padding:24px; text-align:center; background:var(--surface); border:1px solid var(--line); border-radius:14px; }
+
+    .overlay { position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:50; display:flex; align-items:center; justify-content:center; padding:24px; }
+    .glossary-panel { background:var(--surface); border:1px solid var(--line); border-radius:14px; width:100%; max-width:640px; max-height:80vh; display:flex; flex-direction:column; padding:20px; gap:12px; }
+    .glossary-head { display:flex; align-items:center; justify-content:space-between; }
+    .glossary-head h2 { margin:0; font-size:1.05rem; text-transform:none; letter-spacing:normal; color:var(--text); }
+    #glossarySearch { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:var(--surface2); color:var(--text); font:inherit; }
+    .glossary-list { overflow:auto; }
+    .glossary-group { color:var(--accent); font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; margin:14px 0 6px; }
+    .glossary-group:first-child { margin-top:0; }
+    .glossary-item { display:flex; gap:10px; padding:7px 0; border-top:1px solid var(--line); align-items:baseline; }
+    .glossary-item:first-of-type, .glossary-group + .glossary-item { border-top:0; }
+    .glossary-item .gname { flex:none; width:9.5rem; font-weight:600; cursor:pointer; }
+    .glossary-item .gname:hover { color:var(--accent); }
+    .glossary-item .gdesc { color:var(--muted); font-size:.86rem; }
+    .glossary-empty { color:var(--muted); padding:16px 0; text-align:center; }
+
+    @media (max-width:900px) {
+      .stats { grid-template-columns:repeat(3,1fr); }
+      .layout { grid-template-columns:1fr; }
+      .sidebar { position:static; max-height:none; }
+    }
+    @media (max-width:640px) {
+      .course { display:block; } .tags { justify-content:flex-start; margin-top:6px; }
+      .stats { grid-template-columns:1fr 1fr; }
+      .glossary-item { flex-direction:column; gap:2px; }
+      .glossary-item .gname { width:auto; }
+      .recentblock .rchip a { max-width:120px; }
+      .backuprow { flex-direction:column; align-items:flex-start; gap:8px; }
+      .activefilters .fchip { font-size:.72rem; }
+      .main-head { flex-direction:column; align-items:flex-start; gap:10px; }
+      .main-actions { flex-wrap:wrap; }
+      .sizeslider input[type="range"]::-webkit-slider-thumb { width:20px; height:20px; margin-top:4px; }
+      .sizeslider input[type="range"]::-moz-range-thumb { width:20px; height:20px; }
+      .name-row { gap:5px; }
+      .noteinput { font-size:16px; }
+    }
+    @media print {
+      .topbar, .stats, .sidebar, .main-actions, .activefilters, #recentBlock, .folderbtn, .notebtn { display:none !important; }
+      body { background:#fff !important; color:#000 !important; }
+      .layout { display:block !important; padding:0 !important; }
+      main, .layout, section { max-width:none !important; }
+      #status { color:#000 !important; }
+      a { color:#000 !important; text-decoration:none !important; }
+      .catcard { border:1px solid #ccc !important; border-left-width:4px !important; break-inside:avoid; margin-bottom:10px; }
+      .catcard summary { list-style:none; cursor:default; }
+      .catcard summary::-webkit-details-marker { display:none; }
+      .catcard .arrow { display:none; }
+      details > *:not(summary) { display:block !important; }
+      .tag { background:#eee !important; color:#000 !important; border:1px solid #ccc; }
+      .newpill, .duppill, .brokenpill { border:1px solid #999 !important; background:#fff !important; color:#000 !important; }
+      .notebox { display:block !important; }
+      .noteinput { border:1px solid #ccc !important; background:#fff !important; color:#000 !important; }
+    }
+  </style>
+</head>
+<body><div style="background:#2563eb;color:#fff;text-align:center;padding:6px;font:13px system-ui">Live demo with sample data. Get the skill: <a style="color:#fff;font-weight:600" href="https://github.com/SeriOzi/ai-tutorial-library">github.com/SeriOzi/ai-tutorial-library</a></div>
+  <div class="topbar">
+    <div>
+      <h1>AI Tutorials - Course Finder</h1>
+      <div class="sub">Dashboard for browsing, filtering, tracking, and jumping into your course library</div>
+    </div>
+    <button id="theme" type="button" title="Toggle theme">Theme: Auto</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="num" id="statTotal">0</div><div class="lbl">Total courses</div></div>
+    <div class="stat"><div class="num" id="statCats">0</div><div class="lbl">Categories</div></div>
+    <div class="stat"><div class="num" id="statTags">0</div><div class="lbl">Tags</div></div>
+    <div class="stat"><div class="num" id="statNew">0</div><div class="lbl">Added last 7 days</div></div>
+    <div class="stat"><div class="num" id="statSize">-</div><div class="lbl">Library size</div></div>
+    <div class="stat"><div class="num" id="statUpdated">-</div><div class="lbl">Last updated</div></div>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="field">
+        <h2>Search</h2>
+        <input id="search" type="search" placeholder="Find a course, tool, framework..." autocomplete="off">
+      </div>
+
+      <div class="field">
+        <h2>Sort</h2>
+        <select id="sort">
+          <option value="az">Name A - Z</option>
+          <option value="za">Name Z - A</option>
+          <option value="tags">Most tags first</option>
+          <option value="newest">Newest added</option>
+          <option value="oldest">Oldest added</option>
+          <option value="largest">Largest first</option>
+          <option value="smallest">Smallest first</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <h2>Match tags</h2>
+        <span class="seg" role="group" aria-label="Tag match mode">
+          <button id="mode-all" type="button" class="active" data-mode="all">All</button>
+          <button id="mode-any" type="button" data-mode="any">Any</button>
+        </span>
+      </div>
+
+      <div class="field">
+        <h2>Date added</h2>
+        <div class="daterow">
+          <div class="field"><label for="dateFrom">From</label><input id="dateFrom" type="date"></div>
+          <div class="field"><label for="dateTo">To</label><input id="dateTo" type="date"></div>
+        </div>
+        <div class="quickdates">
+          <button type="button" data-days="7">Last 7 days</button>
+          <button type="button" data-days="30">Last 30 days</button>
+          <button type="button" data-days="90">Last 90 days</button>
+          <button type="button" data-days="0" id="dateAllBtn">All time</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <h2>Size on disk</h2>
+        <div class="sizeslider">
+          <div class="sizeslider-track"></div>
+          <div class="sizeslider-range" id="sizeRangeFill"></div>
+          <input type="range" id="sizeMin" min="0" max="1" step="0.1" value="0">
+          <input type="range" id="sizeMax" min="0" max="1" step="0.1" value="1">
+        </div>
+        <div class="sizeslider-labels"><span id="sizeMinLabel">0 GB</span><span id="sizeMaxLabel">- GB</span></div>
+      </div>
+
+      <div class="field">
+        <h2>Other filters</h2>
+        <div class="togglerow">
+          <button type="button" id="starredOnly">&#9733; Starred only</button>
+          <button type="button" id="dupOnly">Possible duplicates</button>
+          <button type="button" id="brokenOnly" style="display:none;">Broken links</button>
+          <button type="button" id="notesOnly">&#9998; Has notes</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <h2>Categories</h2>
+        <div id="catlist" class="catlist"></div>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><h2>Tags</h2><button type="button" id="glossaryBtn" class="glossary-link" title="What do these tags mean?">?</button></div>
+        <div id="tagbar" class="tagcloud" aria-label="Filter by tag"></div>
+        <button type="button" id="moreTagsBtn" class="moretags-toggle"></button>
+        <div id="tagbarMore" class="tagcloud" aria-label="More tags" style="display:none;"></div>
+      </div>
+
+      <button id="clear" type="button">Clear all filters</button>
+      <a href="glossary.html" class="linklike" style="display:block;margin-top:8px;">Full glossary (categories + tags)</a>
+      <div class="backuprow">
+        <button id="exportFavs" type="button" class="linklike">Export starred data</button>
+        <label for="importFavsInput" class="linklike importlabel">Import starred data</label>
+        <input type="file" id="importFavsInput" accept="application/json" style="display:none;">
+      </div>
+    </aside>
+
+    <section>
+      <div class="main-head">
+        <div id="status" class="status"></div>
+        <div class="main-actions">
+          <button id="surprise" type="button">Surprise me</button>
+          <button id="expand" type="button">Collapse all</button>
+          <button id="exportList" type="button">Export list</button>
+        </div>
+      </div>
+      <div id="activeFilters" class="activefilters" style="display:none;"></div>
+      <div id="recentBlock" class="recentblock" style="display:none;"></div>
+      <div id="tree" aria-label="Course list"></div>
+    </section>
+  </div>
+
+  <div id="glossaryOverlay" class="overlay" style="display:none;">
+    <div class="glossary-panel">
+      <div class="glossary-head">
+        <h2>Tag glossary</h2>
+        <button type="button" id="glossaryClose" class="linklike">Close</button>
+      </div>
+      <input id="glossarySearch" type="search" placeholder="Search tags or descriptions...">
+      <a href="glossary.html" class="linklike" style="display:inline-block;">Open full glossary page (also lists categories)</a>
+      <div id="glossaryList" class="glossary-list"></div>
+    </div>
+  </div>
+
+  <script>
+    const courses = [{"category":"Foundations","name":"Intro to Large Language Models","tags":["Foundations","LLMs"],"desc":"How language models work, where they fail, and how to pick a tool for a task.","dateAdded":"2026-12-21","path":"/demo/Tutorials/Intro to Large Language Models/course-home.html","sizeBytes":84116},{"category":"Foundations","name":"AI Safety and Privacy Basics","tags":["Foundations","Privacy"],"desc":"What data you should never paste into a chat, and how to check an AI answer.","dateAdded":"2026-12-21","path":"/demo/Tutorials/AI Safety and Privacy Basics/course-home.html","sizeBytes":175950},{"category":"Prompting","name":"Prompt Engineering Essentials","tags":["Prompting","Prompt Engineering"],"desc":"Write clear prompts, give examples, and iterate toward reliable output.","dateAdded":"2026-12-21","path":"/demo/Tutorials/Prompt Engineering Essentials/course-home.html","sizeBytes":119969},{"category":"Prompting","name":"Structured Output and JSON Prompts","tags":["Prompting","Structured Output"],"desc":"Get tables, JSON and fixed formats back from a model every time.","dateAdded":"2026-12-21","path":"/demo/Tutorials/Structured Output and JSON Prompts/course-home.html","sizeBytes":186813},{"category":"Prompting","name":"Prompt Templates for Work","tags":["Prompting","Templates"],"desc":"Reusable templates for emails, reports and meeting notes.","dateAdded":"2026-12-21","path":"/demo/Tutorials/Prompt Templates for Work/course-home.html","sizeBytes":215968},{"category":"Automation","name":"No-Code Automation with n8n","tags":["Automation","n8n"],"desc":"Connect apps and AI steps into workflows that run on a schedule.","dateAdded":"2026-12-21","path":"/demo/Tutorials/No-Code Automation with n8n/course-home.html","sizeBytes":228191},{"category":"Automation","name":"Custom Instructions and Projects","tags":["Automation","Claude"],"desc":"Set up persistent instructions and project knowledge so you stop repeating yourself.","dateAdded":"2026-12-21","path":"/demo/Tutorials/Custom Instructions and Projects/course-home.html","sizeBytes":168249},{"category":"Automation","name":"Automating Reports with Python","tags":["Automation","Python"],"desc":"Generate weekly reports from spreadsheets with a short Python script.","dateAdded":"2026-12-21","path":"/demo/Tutorials/Automating Reports with Python/course-home.html","sizeBytes":145962},{"category":"Building Apps","name":"Build Your First App with an AI Coding Assistant","tags":["Building Apps","Cursor"],"desc":"Go from an idea to a working web app with an AI pair programmer.","dateAdded":"2026-12-21","path":"/demo/Tutorials/Build Your First App with an AI Coding Assistant/course-home.html","sizeBytes":156060},{"category":"Building Apps","name":"Working with the Claude API","tags":["Building Apps","API"],"desc":"Call the API from code, stream responses and handle errors.","dateAdded":"2026-12-21","path":"/demo/Tutorials/Working with the Claude API/course-home.html","sizeBytes":235909},{"category":"Building Apps","name":"Databases for AI Apps","tags":["Building Apps","PostgreSQL"],"desc":"Store users, chats and embeddings in PostgreSQL.","dateAdded":"2026-12-21","path":"/demo/Tutorials/Databases for AI Apps/course-home.html","sizeBytes":144993},{"category":"Agents","name":"Introduction to AI Agents","tags":["Agents","Agent Design"],"desc":"What makes an agent different from a chatbot, with a simple loop you can build.","dateAdded":"2026-12-21","path":"/demo/Tutorials/Introduction to AI Agents/course-home.html","sizeBytes":103513},{"category":"Agents","name":"MCP: Connecting Tools to AI","tags":["Agents","MCP"],"desc":"Build and use MCP servers so an assistant can reach your apps.","dateAdded":"2026-12-21","path":"/demo/Tutorials/MCP: Connecting Tools to AI/course-home.html","sizeBytes":135014},{"category":"Agents","name":"Evaluating and Testing Agents","tags":["Agents","Evaluation"],"desc":"Write test cases, measure pass rates and catch regressions.","dateAdded":"2026-12-21","path":"/demo/Tutorials/Evaluating and Testing Agents/course-home.html","sizeBytes":180302},{"category":"Specializing","name":"Retrieval-Augmented Generation (RAG)","tags":["Specializing","RAG"],"desc":"Let a model answer from your own documents.","dateAdded":"2026-12-21","path":"/demo/Tutorials/Retrieval-Augmented Generation (RAG)/course-home.html","sizeBytes":168929},{"category":"Specializing","name":"AI Voice Agents","tags":["Specializing","Voice"],"desc":"Build a phone or web voice assistant with speech-to-text and text-to-speech.","dateAdded":"2026-12-21","path":"/demo/Tutorials/AI Voice Agents/course-home.html","sizeBytes":100878}];
+    const search = document.getElementById('search');
+    const tagbar = document.getElementById('tagbar');
+    const tagbarMore = document.getElementById('tagbarMore');
+    const moreTagsBtn = document.getElementById('moreTagsBtn');
+    const catlist = document.getElementById('catlist');
+    const tree = document.getElementById('tree');
+    const status = document.getElementById('status');
+    const sortSel = document.getElementById('sort');
+    const expandBtn = document.getElementById('expand');
+    const clearBtn = document.getElementById('clear');
+    const themeBtn = document.getElementById('theme');
+    const modeAll = document.getElementById('mode-all');
+    const modeAny = document.getElementById('mode-any');
+    const dateFrom = document.getElementById('dateFrom');
+    const dateTo = document.getElementById('dateTo');
+    const starredOnlyBtn = document.getElementById('starredOnly');
+    const dupOnlyBtn = document.getElementById('dupOnly');
+    const brokenOnlyBtn = document.getElementById('brokenOnly');
+    const notesOnlyBtn = document.getElementById('notesOnly');
+    const surpriseBtn = document.getElementById('surprise');
+    const sizeMinSlider = document.getElementById('sizeMin');
+    const sizeMaxSlider = document.getElementById('sizeMax');
+    const sizeRangeFill = document.getElementById('sizeRangeFill');
+    const sizeMinLabel = document.getElementById('sizeMinLabel');
+    const sizeMaxLabel = document.getElementById('sizeMaxLabel');
+    const exportFavsBtn = document.getElementById('exportFavs');
+    const importFavsInput = document.getElementById('importFavsInput');
+    const importFavsLabel = document.querySelector('label[for="importFavsInput"]');
+    const recentBlock = document.getElementById('recentBlock');
+    const activeFiltersEl = document.getElementById('activeFilters');
+    const exportListBtn = document.getElementById('exportList');
+    const glossaryBtn = document.getElementById('glossaryBtn');
+    const glossaryOverlay = document.getElementById('glossaryOverlay');
+    const glossaryClose = document.getElementById('glossaryClose');
+    const glossarySearch = document.getElementById('glossarySearch');
+    const glossaryList = document.getElementById('glossaryList');
+    const TODAY = "2026-12-21";
+    const TAG_INFO = {
+      "A2A": ["Agent Frameworks & Protocols", "Agent2Agent \u2014 an open protocol for AI agents to communicate and coordinate across platforms."],
+      "ASP.NET": ["Web & App Dev Frameworks", "Microsoft's web application framework for building server-side apps in C#/.NET."],
+      "Adobe Firefly": ["Image, Video & Audio Generation", "Adobe's generative AI suite for image, video, and design, built into Creative Cloud."],
+      "Agentforce": ["Agent Frameworks & Protocols", "Salesforce's platform for building and deploying autonomous AI agents in the Salesforce ecosystem."],
+      "Agentic AI": ["Agent Frameworks & Protocols", "AI systems that autonomously plan and execute multi-step tasks toward a goal, not just respond to single prompts."],
+      "AutoGen": ["Agent Frameworks & Protocols", "Microsoft's open-source framework for building multi-agent AI systems that converse and collaborate."],
+      "Base44": ["Coding Assistants & IDEs", "A no-code AI app-building platform for full-stack apps from prompts."],
+      "Bubble": ["Coding Assistants & IDEs", "A no-code platform for building web apps visually."],
+      "ChatGPT": ["Chat & LLM Platforms", "OpenAI's conversational AI assistant."],
+      "Claude": ["Chat & LLM Platforms", "Anthropic's AI assistant."],
+      "Claude Code": ["Coding Assistants & IDEs", "Anthropic's command-line coding agent for delegating software tasks to Claude."],
+      "CompTIA": ["Business & Productivity Platforms", "A vendor-neutral IT certification body; here, its security certifications applied to AI."],
+      "Copilot": ["Coding Assistants & IDEs", "Microsoft's family of AI assistants across Windows, Office 365, and Azure."],
+      "Cowork": ["Business & Productivity Platforms", "Anthropic's desktop mode for delegating file and task management work to Claude outside a chat window."],
+      "CrewAI": ["Agent Frameworks & Protocols", "An open-source framework for orchestrating role-playing, autonomous AI agents that work as a \u201ccrew.\u201d"],
+      "Cursor": ["Coding Assistants & IDEs", "An AI-native code editor built on VS Code with deep AI pair-programming features."],
+      "DALL-E": ["Image, Video & Audio Generation", "OpenAI's AI image-generation model."],
+      "Databricks": ["Data, ML & Infrastructure", "A unified data and AI platform for building, training, and deploying ML and analytics at scale."],
+      "DeepMotion": ["Image, Video & Audio Generation", "An AI motion-capture platform that turns video into 3D character animation."],
+      "DeepSeek": ["Chat & LLM Platforms", "A Chinese AI lab's family of open large language models."],
+      "Django": ["Web & App Dev Frameworks", "A Python web framework used here for building AI-integrated applications."],
+      "Docker": ["Web & App Dev Frameworks", "A containerization platform for packaging and deploying applications."],
+      "ElevenLabs": ["Image, Video & Audio Generation", "An AI voice-generation and text-to-speech platform."],
+      "Fable 5": ["Chat & LLM Platforms", "Anthropic's Claude Fable model line, geared toward creative and interactive storytelling."],
+      "FastMCP": ["Agent Frameworks & Protocols", "A Python framework for quickly building servers and clients for the Model Context Protocol."],
+      "Figma AI": ["Business & Productivity Platforms", "AI features built into Figma for design generation and assistance."],
+      "Flutter": ["Web & App Dev Frameworks", "Google's UI toolkit for building natively compiled mobile, web, and desktop apps from a single codebase."],
+      "Fooocus": ["Image, Video & Audio Generation", "An open-source, simplified interface for Stable Diffusion image generation."],
+      "Gemini": ["Chat & LLM Platforms", "Google's family of AI models and assistant."],
+      "Gemma": ["Chat & LLM Platforms", "Google's family of lightweight, open-weight AI models."],
+      "Generative AI": ["Chat & LLM Platforms", "The broad category of AI that creates new content \u2014 text, images, audio, video, code \u2014 rather than just analyzing data."],
+      "GitHub Copilot": ["Coding Assistants & IDEs", "GitHub's AI pair-programming tool, integrated into code editors."],
+      "Google ADK": ["Agent Frameworks & Protocols", "Google's Agent Development Kit, an open-source framework for building and deploying AI agents."],
+      "Google AI Studio": ["Business & Productivity Platforms", "Google's web-based tool for prototyping with Gemini models and building AI apps."],
+      "Google Antigravity": ["Coding Assistants & IDEs", "Google's agentic coding and app-building platform."],
+      "Google Bard": ["Chat & LLM Platforms", "Google's earlier conversational AI assistant, since rebranded into Gemini."],
+      "Google Flow": ["Image, Video & Audio Generation", "Google's AI filmmaking and video-creation tool, built on Veo."],
+      "Google Stitch": ["Business & Productivity Platforms", "Google's AI tool for generating UI designs from prompts."],
+      "Google VEO": ["Image, Video & Audio Generation", "Google's general-purpose AI video-generation model family."],
+      "Google Workspace": ["Business & Productivity Platforms", "Google's productivity suite (Gmail, Docs, Sheets, etc.) with integrated AI features."],
+      "Grok": ["Chat & LLM Platforms", "xAI's conversational AI assistant."],
+      "Hermes": ["Agent Frameworks & Protocols", "An open-source family of fine-tuned LLMs and an autonomous-agent framework built on them."],
+      "Higgsfield AI": ["Image, Video & Audio Generation", "An AI platform for generating short-form video content and visual effects."],
+      "Hostinger AI": ["Coding Assistants & IDEs", "Hostinger's AI website builder that generates sites from prompts."],
+      "InVideo": ["Image, Video & Audio Generation", "An AI-powered video creation and editing platform."],
+      "Kimi K2.5": ["Chat & LLM Platforms", "Moonshot AI's large language model."],
+      "Kling": ["Image, Video & Audio Generation", "Kuaishou's AI video-generation model."],
+      "LLMs": ["Chat & LLM Platforms", "Large language models in general, when a course covers the underlying tech rather than one product."],
+      "LangChain": ["Agent Frameworks & Protocols", "A popular open-source framework for building applications powered by language models."],
+      "LangGraph": ["Agent Frameworks & Protocols", "LangChain's framework for building stateful, multi-step AI agent workflows as graphs."],
+      "Leonardo AI": ["Image, Video & Audio Generation", "An AI image-generation platform popular for game art and creative assets."],
+      "Lovable": ["Coding Assistants & IDEs", "An AI app builder that generates full-stack web apps from natural-language prompts."],
+      "Lummi AI": ["Image, Video & Audio Generation", "An AI-powered stock image and visual-asset generation tool."],
+      "MCP": ["Agent Frameworks & Protocols", "Model Context Protocol \u2014 an open standard for connecting AI models to external tools and data sources."],
+      "Magnific AI": ["Image, Video & Audio Generation", "An AI image-upscaling and enhancement tool."],
+      "Midjourney": ["Image, Video & Audio Generation", "A popular AI image-generation tool accessed via Discord/web."],
+      "NVIDIA AI": ["Data, ML & Infrastructure", "NVIDIA's AI hardware and software ecosystem (GPUs, CUDA, AI frameworks)."],
+      "Nano Banana": ["Image, Video & Audio Generation", "Google's fast, lightweight image-generation/editing model, part of Gemini."],
+      "Next.js": ["Web & App Dev Frameworks", "A popular React framework for building full-stack web applications."],
+      "NotebookLM": ["Business & Productivity Platforms", "Google's AI research tool that turns documents into summaries, podcasts, and Q&A."],
+      "Notion AI": ["Business & Productivity Platforms", "AI writing and knowledge-management features built into Notion."],
+      "Nuxt.js": ["Web & App Dev Frameworks", "A Vue.js framework for building full-stack web applications."],
+      "Ollama": ["Data, ML & Infrastructure", "A tool for running open-source LLMs locally on your own hardware."],
+      "OpenAI Codex": ["Coding Assistants & IDEs", "OpenAI's AI coding agent/model for software engineering tasks."],
+      "OpenClaw": ["Agent Frameworks & Protocols", "An open-source AI agent framework/runtime."],
+      "OpenCode": ["Coding Assistants & IDEs", "An open-source AI coding agent that works with various free/open LLMs."],
+      "Perplexity": ["Chat & LLM Platforms", "An AI-powered answer engine and search assistant."],
+      "Playwright": ["Automation & No-Code", "Microsoft's browser automation/testing framework, used here with AI for test automation."],
+      "Polar Pay": ["Business & Productivity Platforms", "A payments/billing platform used in AI SaaS-building tutorials."],
+      "Power BI": ["Business & Productivity Platforms", "Microsoft's business intelligence and data-visualization tool."],
+      "Power Virtual Agents": ["Automation & No-Code", "Microsoft's no-code chatbot-building platform (now part of Copilot Studio)."],
+      "Pydantic AI": ["Agent Frameworks & Protocols", "A Python agent framework built on the Pydantic data-validation library."],
+      "Quantum Computing": ["Data, ML & Infrastructure", "Courses covering quantum computing concepts, often in relation to AI."],
+      "RAG": ["Data, ML & Infrastructure", "Retrieval-Augmented Generation \u2014 grounding LLM responses in external documents/data."],
+      "ReactJS": ["Web & App Dev Frameworks", "A popular JavaScript library for building user interfaces, widely used in AI app tutorials."],
+      "Relay": ["Agent Frameworks & Protocols", "A no-code workflow automation platform for building AI-powered agents."],
+      "Replit": ["Coding Assistants & IDEs", "A browser-based coding platform with AI-assisted app building (Replit Agent)."],
+      "Runway": ["Image, Video & Audio Generation", "An AI video-generation and editing platform."],
+      "Seedance": ["Image, Video & Audio Generation", "ByteDance's AI video-generation model."],
+      "Sora 2": ["Image, Video & Audio Generation", "OpenAI's AI video-generation model."],
+      "Stable Diffusion": ["Image, Video & Audio Generation", "An open-source AI image-generation model."],
+      "Supabase": ["Coding Assistants & IDEs", "An open-source backend-as-a-service platform, popular for AI app development."],
+      "SwiftUI": ["Web & App Dev Frameworks", "Apple's declarative UI framework for building iOS/macOS apps."],
+      "TypeScript": ["Web & App Dev Frameworks", "A typed superset of JavaScript, widely used in AI app development."],
+      "Veo 3": ["Image, Video & Audio Generation", "Google's AI video-generation model, third generation."],
+      "Vercel": ["Coding Assistants & IDEs", "A cloud platform for deploying web apps, popular for AI-powered frontends."],
+      "Vertex AI": ["Business & Productivity Platforms", "Google Cloud's unified machine learning and AI development platform."],
+      "Windsurf": ["Coding Assistants & IDEs", "An AI-native code editor (formerly Codeium), a Cursor competitor."],
+      "Zendesk": ["Business & Productivity Platforms", "A customer-support/helpdesk platform, referenced here in AI-automation contexts."],
+      "n8n": ["Automation & No-Code", "An open-source workflow-automation tool, popular for building AI agent automations."],
+    };
+
+    const selectedTags = new Set();      // selected tags
+    const activeCategories = new Set();  // multi-select categories
+    const collapsed = new Set();         // categories the user has collapsed
+    let matchMode = 'all';               // 'all' = AND, 'any' = OR
+    let starredOnly = false;
+    let dupOnly = false;
+    let brokenOnly = false;
+    let notesOnly = false;
+    let showMoreTags = false;
+    const librarySizeMaxGB = Math.max(0.5, Math.ceil((Math.max(0, ...courses.map(c => c.sizeBytes || 0)) / 1024 ** 3) * 2) / 2);
+    let sizeMinGB = 0;
+    let sizeMaxGB = librarySizeMaxGB;
+
+    const esc = value => String(value).replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+    const encodePath = path => 'https://seriozi.github.io/ai-tutorial-library' + path.replace(/\\/g, '/').split('/').map(encodeURIComponent).join('/');
+    const courseFolderPath = path => path.replace(/[\\/]course-home\.html$/, '');
+    function legacyCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    function copyToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => legacyCopy(text));
+      } else {
+        legacyCopy(text);
+      }
+    }
+    const FOLDER_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>';
+    function copyFolderPath(path, btn) {
+      copyToClipboard(path);
+      btn.innerHTML = '\u2713';
+      btn.classList.add('copied');
+      btn.title = 'Copied! Paste into File Explorer\'s address bar (Ctrl+L) and press Enter to open it.';
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(() => {
+        btn.innerHTML = FOLDER_ICON;
+        btn.classList.remove('copied');
+        btn.title = 'Copy this course\'s folder path (paste into File Explorer\'s address bar and press Enter)';
+      }, 1500);
+    }
+    /* ---- personal notes per course (persisted locally in this browser) ---- */
+    let notes = {};
+    try { notes = JSON.parse(localStorage.getItem('cf-notes') || '{}'); } catch (e) { notes = {}; }
+    const saveNotes = () => { try { localStorage.setItem('cf-notes', JSON.stringify(notes)); } catch (e) {} };
+    const NOTE_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>';
+    function toggleNoteBox(path) {
+      const box = tree.querySelector(`.notebox[data-path="${CSS.escape(path)}"]`);
+      if (!box) return;
+      const opening = box.style.display === 'none';
+      box.style.display = opening ? '' : 'none';
+      if (opening) {
+        const ta = box.querySelector('textarea');
+        if (ta) ta.focus();
+      }
+    }
+
+    const DESC_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>';
+    function toggleDescBox(path) {
+      const box = tree.querySelector(`.descbox[data-path="${CSS.escape(path)}"]`);
+      if (!box) return;
+      box.style.display = box.style.display === 'none' ? '' : 'none';
+    }
+
+    const formatSize = bytes => {
+      if (!bytes && bytes !== 0) return '';
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1024 ** 2) return (bytes / 1024).toFixed(1) + ' KB';
+      if (bytes < 1024 ** 3) return (bytes / 1024 ** 2).toFixed(1) + ' MB';
+      return (bytes / 1024 ** 3).toFixed(1) + ' GB';
+    };
+    const daysAgo = (dateStr) => {
+      const d = new Date(dateStr + 'T00:00:00');
+      const t = new Date(TODAY + 'T00:00:00');
+      return Math.round((t - d) / 86400000);
+    };
+    const highlight = (text, query) => {
+      if (!query) return esc(text);
+      const idx = text.toLowerCase().indexOf(query.toLowerCase());
+      if (idx === -1) return esc(text);
+      return esc(text.slice(0, idx)) + '<mark>' + esc(text.slice(idx, idx + query.length)) + '</mark>' + esc(text.slice(idx + query.length));
+    };
+
+    /* ---- theme toggle: Auto -> Light -> Dark ---- */
+    const themes = ['auto','light','dark'];
+    let themeIdx = 0;
+    try { const s = localStorage.getItem('cf-theme'); if (s && themes.includes(s)) themeIdx = themes.indexOf(s); } catch (e) {}
+    function applyTheme() {
+      const t = themes[themeIdx];
+      if (t === 'auto') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', t);
+      themeBtn.textContent = 'Theme: ' + t.charAt(0).toUpperCase() + t.slice(1);
+      try { localStorage.setItem('cf-theme', t); } catch (e) {}
+    }
+    themeBtn.addEventListener('click', () => { themeIdx = (themeIdx + 1) % themes.length; applyTheme(); });
+    applyTheme();
+
+    /* ---- favorites (persisted locally in this browser) ---- */
+    let favorites = new Set();
+    try { favorites = new Set(JSON.parse(localStorage.getItem('cf-favs') || '[]')); } catch (e) { favorites = new Set(); }
+    const saveFavorites = () => { try { localStorage.setItem('cf-favs', JSON.stringify([...favorites])); } catch (e) {} };
+    const toggleFav = path => {
+      favorites.has(path) ? favorites.delete(path) : favorites.add(path);
+      saveFavorites();
+      render();
+    };
+
+    function flashLabel(el, text, revertText, ms) {
+      const orig = revertText !== undefined ? revertText : el.textContent;
+      el.textContent = text;
+      clearTimeout(el._flashTimer);
+      el._flashTimer = setTimeout(() => { el.textContent = orig; }, ms || 1800);
+    }
+
+    function exportFavorites() {
+      const data = JSON.stringify({ exportedAt: new Date().toISOString(), favorites: [...favorites] }, null, 2);
+      const blob = new Blob([data], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'course-finder-starred.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashLabel(exportFavsBtn, '✓ Exported', 'Export starred data');
+    }
+
+    function importFavoritesFile(file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.favorites) ? parsed.favorites : null);
+          if (!list) throw new Error('bad format');
+          list.forEach(p => favorites.add(p));
+          saveFavorites();
+          render();
+          flashLabel(importFavsLabel, `✓ Imported ${list.length}`, 'Import starred data');
+        } catch (e) {
+          flashLabel(importFavsLabel, '✗ Invalid file', 'Import starred data');
+        }
+      };
+      reader.readAsText(file);
+    }
+    exportFavsBtn.addEventListener('click', exportFavorites);
+    importFavsInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) importFavoritesFile(file);
+      e.target.value = '';
+    });
+
+    /* ---- recently opened (persisted locally in this browser) ---- */
+    function exportFilteredList() {
+      const query = search.value.trim().toLowerCase();
+      const sel = [...selectedTags];
+      const from = dateFrom.value;
+      const to = dateTo.value;
+      const matched = sortCourses(courses.filter(c => passesFilters(c, query, sel, from, to)));
+      const header = ['Name', 'Category', 'Tags', 'Size', 'Date Added', 'Starred', 'Note', 'Path'];
+      const rows = matched.map(c => [
+        c.name,
+        c.category,
+        c.tags.slice(1).join('; '),
+        formatSize(c.sizeBytes),
+        c.dateAdded,
+        favorites.has(c.path) ? 'Yes' : '',
+        notes[c.path] || '',
+        c.path
+      ]);
+      const csvEscape = v => {
+        let s = String(v ?? '');
+        // Excel treats a leading =, +, -, or @ as the start of a formula (this is
+        // exactly what turns our "- AI Agents" category names into #NAME? errors) --
+        // a leading single-quote forces Excel to treat the cell as plain text and
+        // hides the quote itself from display, which also happens to be the
+        // standard defense against CSV-formula-injection in general.
+        if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+        return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      };
+      const csv = [header, ...rows].map(r => r.map(csvEscape).join(',')).join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'course-finder-export.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      flashLabel(exportListBtn, `✓ Exported ${matched.length}`, 'Export list');
+    }
+    exportListBtn.addEventListener('click', exportFilteredList);
+
+    /* ---- recently opened (persisted locally in this browser) ---- */
+    const RECENT_MAX = 5;
+    function loadRecent() {
+      try { return JSON.parse(localStorage.getItem('cf-recent') || '[]'); } catch (e) { return []; }
+    }
+    function addRecentlyOpened(course) {
+      let recent = loadRecent().filter(r => r.path !== course.path);
+      recent.unshift({ path: course.path, name: course.name });
+      recent = recent.slice(0, RECENT_MAX);
+      try { localStorage.setItem('cf-recent', JSON.stringify(recent)); } catch (e) {}
+    }
+    function removeRecentlyOpened(path) {
+      const recent = loadRecent().filter(r => r.path !== path);
+      try { localStorage.setItem('cf-recent', JSON.stringify(recent)); } catch (e) {}
+      renderRecent();
+    }
+    function renderRecent() {
+      const recent = loadRecent().filter(r => courses.some(c => c.path === r.path));
+      if (!recent.length) { recentBlock.style.display = 'none'; recentBlock.innerHTML = ''; return; }
+      recentBlock.style.display = '';
+      recentBlock.innerHTML = '<span class="rlabel">Recently opened:</span>' + recent.map(r =>
+        `<span class="rchip"><a href="${encodePath(r.path)}" title="${esc(r.name)}">${esc(r.name)}</a><button type="button" class="rremove" data-path="${esc(r.path)}" title="Remove from recently opened">&times;</button></span>`
+      ).join('');
+      recentBlock.querySelectorAll('.rremove').forEach(btn => btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        removeRecentlyOpened(btn.dataset.path);
+      }));
+      recentBlock.querySelectorAll('.rchip a').forEach((a, i) => a.addEventListener('click', () => addRecentlyOpened(recent[i])));
+    }
+
+    /* ---- static stats ---- */
+    const categories = [...new Set(courses.map(c => c.category))].sort();
+    const catColors = ['#7c9dff','#5fd6a0','#f2b84b','#e97fb3','#61c9e8','#c58bff','#ff9166','#8fd15a'];
+    const categoryColor = cat => catColors[categories.indexOf(cat) % catColors.length];
+    const tagCounts = new Map();
+    courses.forEach(course => course.tags.slice(1).forEach(tag => tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1)));
+    const catCounts = new Map();
+    courses.forEach(course => catCounts.set(course.category, (catCounts.get(course.category) || 0) + 1));
+    const hasBroken = courses.some(c => c.brokenLink);
+    if (hasBroken) brokenOnlyBtn.style.display = '';
+
+    const SECONDARY_MAX = 2; // tags used on this many courses or fewer are treated as secondary
+    const sortedTagEntries = [...tagCounts].sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0]));
+    const primaryTags = sortedTagEntries.filter(([,count]) => count > SECONDARY_MAX);
+    const secondaryTags = sortedTagEntries.filter(([,count]) => count <= SECONDARY_MAX);
+    moreTagsBtn.textContent = showMoreTags ? 'Hide less-used tags' : `+${secondaryTags.length} less-used tags`;
+    moreTagsBtn.addEventListener('click', () => { showMoreTags = !showMoreTags; renderTags(); });
+
+    document.getElementById('statTotal').textContent = courses.length;
+    document.getElementById('statCats').textContent = categories.length;
+    document.getElementById('statTags').textContent = tagCounts.size;
+    document.getElementById('statNew').textContent = courses.filter(c => daysAgo(c.dateAdded) <= 7).length;
+    document.getElementById('statSize').textContent = formatSize(courses.reduce((sum, c) => sum + (c.sizeBytes || 0), 0));
+    document.getElementById('statUpdated').textContent = TODAY;
+
+    function renderCatlist() {
+      catlist.innerHTML = categories.map(cat =>
+        `<button type="button" class="${activeCategories.has(cat) ? 'active' : ''}" data-cat="${esc(cat)}">
+           <span class="cname"><span class="dot" style="background:${categoryColor(cat)}"></span>${esc(cat)}</span>
+           <span class="ccount">${catCounts.get(cat)}</span>
+         </button>`).join('');
+      catlist.querySelectorAll('button').forEach(button => button.addEventListener('click', () => {
+        const cat = button.dataset.cat;
+        activeCategories.has(cat) ? activeCategories.delete(cat) : activeCategories.add(cat);
+        render();
+      }));
+    }
+
+    function tagButtonsHtml(entries) {
+      return entries.map(([tag,count]) => {
+        const info = TAG_INFO[tag];
+        const titleAttr = info ? ` title="${esc(info[1])}"` : '';
+        return `<button type="button" class="${selectedTags.has(tag) ? 'active' : ''}" aria-pressed="${selectedTags.has(tag)}" data-tag="${esc(tag)}"${titleAttr}>${esc(tag)} <span class="tag-count" aria-label="courses">${count}</span></button>`;
+      }).join('');
+    }
+
+    function renderTags() {
+      tagbar.innerHTML = tagButtonsHtml(primaryTags);
+      moreTagsBtn.textContent = showMoreTags ? 'Hide less-used tags' : `+${secondaryTags.length} less-used tags`;
+      tagbarMore.style.display = showMoreTags ? '' : 'none';
+      tagbarMore.innerHTML = showMoreTags ? tagButtonsHtml(secondaryTags) : '';
+      [...tagbar.querySelectorAll('button'), ...tagbarMore.querySelectorAll('button')].forEach(button =>
+        button.addEventListener('click', () => { toggleTag(button.dataset.tag); }));
+    }
+
+    function toggleTag(tag) {
+      selectedTags.has(tag) ? selectedTags.delete(tag) : selectedTags.add(tag);
+      render();
+    }
+
+    function renderGlossary(filterText) {
+      const q = (filterText || '').trim().toLowerCase();
+      const groups = new Map();
+      [...tagCounts.keys()].sort((a,b) => a.localeCompare(b)).forEach(tag => {
+        const info = TAG_INFO[tag];
+        const group = info ? info[0] : 'Other';
+        const desc = info ? info[1] : '';
+        if (q && !tag.toLowerCase().includes(q) && !desc.toLowerCase().includes(q)) return;
+        if (!groups.has(group)) groups.set(group, []);
+        groups.get(group).push([tag, desc]);
+      });
+      if (!groups.size) {
+        glossaryList.innerHTML = '<div class="glossary-empty">No tags match your search.</div>';
+        return;
+      }
+      glossaryList.innerHTML = [...groups].sort((a,b) => a[0].localeCompare(b[0])).map(([group, items]) =>
+        `<div class="glossary-group">${esc(group)}</div>` + items.map(([tag, desc]) =>
+          `<div class="glossary-item"><span class="gname" data-tag="${esc(tag)}">${esc(tag)}</span><span class="gdesc">${esc(desc)}</span></div>`
+        ).join('')
+      ).join('');
+      glossaryList.querySelectorAll('.gname').forEach(el => el.addEventListener('click', () => {
+        toggleTag(el.dataset.tag);
+        closeGlossary();
+      }));
+    }
+
+    function openGlossary() {
+      glossarySearch.value = '';
+      renderGlossary('');
+      glossaryOverlay.style.display = 'flex';
+      glossarySearch.focus();
+    }
+    function closeGlossary() {
+      glossaryOverlay.style.display = 'none';
+    }
+    glossaryBtn.addEventListener('click', openGlossary);
+    glossaryClose.addEventListener('click', closeGlossary);
+    glossaryOverlay.addEventListener('click', (e) => { if (e.target === glossaryOverlay) closeGlossary(); });
+    document.addEventListener('keydown', (e) => {
+      const overlayOpen = glossaryOverlay.style.display !== 'none';
+      if (e.key === 'Escape') {
+        if (overlayOpen) { closeGlossary(); return; }
+        if (document.activeElement === search && search.value) {
+          search.value = '';
+          render();
+          search.blur();
+        }
+        return;
+      }
+      if (e.key === '/' && !overlayOpen) {
+        const tag = document.activeElement && document.activeElement.tagName;
+        if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+          e.preventDefault();
+          search.focus();
+        }
+      }
+    });
+    glossarySearch.addEventListener('input', () => renderGlossary(glossarySearch.value));
+
+    function sortCourses(items) {
+      const mode = sortSel.value;
+      const arr = items.slice();
+      if (mode === 'az') arr.sort((a,b) => a.name.localeCompare(b.name));
+      else if (mode === 'za') arr.sort((a,b) => b.name.localeCompare(a.name));
+      else if (mode === 'tags') arr.sort((a,b) => (b.tags.length - a.tags.length) || a.name.localeCompare(b.name));
+      else if (mode === 'newest') arr.sort((a,b) => b.dateAdded.localeCompare(a.dateAdded) || a.name.localeCompare(b.name));
+      else if (mode === 'oldest') arr.sort((a,b) => a.dateAdded.localeCompare(b.dateAdded) || a.name.localeCompare(b.name));
+      else if (mode === 'largest') arr.sort((a,b) => (b.sizeBytes || 0) - (a.sizeBytes || 0) || a.name.localeCompare(b.name));
+      else if (mode === 'smallest') arr.sort((a,b) => (a.sizeBytes || 0) - (b.sizeBytes || 0) || a.name.localeCompare(b.name));
+      return arr;
+    }
+
+    function passesFilters(course, query, sel, from, to) {
+      if (activeCategories.size && !activeCategories.has(course.category)) return false;
+      if (from && course.dateAdded < from) return false;
+      if (to && course.dateAdded > to) return false;
+      if (starredOnly && !favorites.has(course.path)) return false;
+      if (dupOnly && !course.dupGroup) return false;
+      if (brokenOnly && !course.brokenLink) return false;
+      if (notesOnly && !(notes[course.path] || '').trim()) return false;
+      if (sizeMinGB && (course.sizeBytes || 0) < sizeMinGB * 1024 ** 3) return false;
+      if (sizeMaxGB < librarySizeMaxGB && (course.sizeBytes || 0) > sizeMaxGB * 1024 ** 3) return false;
+      const text = `${course.name} ${course.category} ${course.tags.join(' ')} ${notes[course.path] || ''}`.toLowerCase();
+      if (query && !text.includes(query)) return false;
+      if (!sel.length) return true;
+      return matchMode === 'all'
+        ? sel.every(tag => course.tags.includes(tag))
+        : sel.some(tag => course.tags.includes(tag));
+    }
+
+    function render() {
+      const query = search.value.trim().toLowerCase();
+      const sel = [...selectedTags];
+      const from = dateFrom.value;
+      const to = dateTo.value;
+      const matched = courses.filter(course => passesFilters(course, query, sel, from, to));
+
+      const parts = [];
+      if (activeCategories.size) parts.push([...activeCategories].join(', '));
+      if (sel.length) parts.push(`${sel.length} tag${sel.length > 1 ? 's' : ''} (${matchMode === 'all' ? 'all' : 'any'})`);
+      if (from || to) parts.push(`added ${from || 'any'} to ${to || 'any'}`);
+      if (starredOnly) parts.push('starred');
+      if (dupOnly) parts.push('possible duplicates');
+      if (brokenOnly) parts.push('broken links');
+      if (notesOnly) parts.push('has notes');
+      if (sizeMinGB > 0 || sizeMaxGB < librarySizeMaxGB) {
+        parts.push(sizeMaxGB >= librarySizeMaxGB ? `${sizeMinGB.toFixed(1)} GB+` : `${sizeMinGB.toFixed(1)}-${sizeMaxGB.toFixed(1)} GB`);
+      }
+      const modeTxt = parts.length ? ` - ${parts.join(', ')}` : '';
+      status.textContent = `${matched.length} of ${courses.length} courses${modeTxt}`;
+
+      const groups = new Map();
+      matched.forEach(course => { if (!groups.has(course.category)) groups.set(course.category, []); groups.get(course.category).push(course); });
+
+      tree.innerHTML = [...groups].map(([category,items]) =>
+        `<details class="catcard" style="border-left-color:${categoryColor(category)}" ${collapsed.has(category) ? '' : 'open'} data-cat="${esc(category)}"><summary><span class="catname">${esc(category)}</span><span class="count">(${items.length})</span><span class="arrow">&#9656;</span></summary><ul class="courses">${sortCourses(items).map(course => {
+          const isFav = favorites.has(course.path);
+          const dupTitle = course.dupGroup ? courses.filter(c => c.dupGroup === course.dupGroup && c.path !== course.path).map(c => c.name).join(' | ') : '';
+          const noteText = notes[course.path] || '';
+          const hasNote = !!noteText.trim();
+          return `<li data-path="${esc(course.path)}"><div class="course"><div><div class="name-row">
+            <button type="button" class="starbtn ${isFav ? 'active' : ''}" data-path="${esc(course.path)}" title="${isFav ? 'Remove from starred' : 'Add to starred'}">${isFav ? '\u2605' : '\u2606'}</button>
+            <button type="button" class="folderbtn" data-path="${esc(courseFolderPath(course.path))}" title="Copy this course's folder path (paste into File Explorer's address bar and press Enter)">${FOLDER_ICON}</button>
+            <a class="name" href="${encodePath(course.path)}">${highlight(course.name, query)}</a>
+            ${course.desc ? `<button type="button" class="descbtn" data-path="${esc(course.path)}" title="Show description">${DESC_ICON}</button>` : ''}
+            <button type="button" class="notebtn ${hasNote ? 'has-note' : ''}" data-path="${esc(course.path)}" title="${hasNote ? 'Edit note' : 'Add a note'}">${NOTE_ICON}</button>
+            ${daysAgo(course.dateAdded) <= 7 ? '<span class="newpill">New</span>' : ''}
+            ${course.dupGroup ? `<span class="duppill" title="${esc(dupTitle)}">Possible duplicate</span>` : ''}
+            ${course.brokenLink ? '<span class="brokenpill">Broken link</span>' : ''}
+          </div><div class="added">Added ${esc(course.dateAdded)} &middot; ${formatSize(course.sizeBytes)}</div></div><div class="tags">${course.tags.slice(1).map(tag => { const info = TAG_INFO[tag]; const titleAttr = info ? ` title="${esc(info[1])}"` : ''; return `<span class="tag" data-tag="${esc(tag)}"${titleAttr}>${esc(tag)}</span>`; }).join('')}</div>${course.desc ? `<div class="descbox" data-path="${esc(course.path)}" style="display:none;">${esc(course.desc)}</div>` : ''}<div class="notebox" data-path="${esc(course.path)}" style="display:${hasNote ? '' : 'none'};"><textarea class="noteinput" data-path="${esc(course.path)}" placeholder="Add a personal note (e.g. start here, skip intro)...">${esc(noteText)}</textarea></div></div></li>`;
+        }).join('')}</ul></details>`
+        ).join('') || '<div class="empty">No courses match this search and filter combination.</div>';
+
+      tree.querySelectorAll('.tag').forEach(el => el.addEventListener('click', () => toggleTag(el.dataset.tag)));
+      tree.querySelectorAll('.starbtn').forEach(el => el.addEventListener('click', () => toggleFav(el.dataset.path)));
+      tree.querySelectorAll('.folderbtn').forEach(el => el.addEventListener('click', () => copyFolderPath(el.dataset.path, el)));
+      tree.querySelectorAll('.notebtn').forEach(el => el.addEventListener('click', () => toggleNoteBox(el.dataset.path)));
+      tree.querySelectorAll('.descbtn').forEach(el => el.addEventListener('click', () => toggleDescBox(el.dataset.path)));
+      tree.querySelectorAll('.noteinput').forEach(el => {
+        el.addEventListener('input', () => {
+          clearTimeout(el._noteTimer);
+          el._noteTimer = setTimeout(() => {
+            const val = el.value;
+            if (val.trim()) notes[el.dataset.path] = val; else delete notes[el.dataset.path];
+            saveNotes();
+            const btn = tree.querySelector(`.notebtn[data-path="${CSS.escape(el.dataset.path)}"]`);
+            if (btn) btn.classList.toggle('has-note', !!val.trim());
+          }, 400);
+        });
+      });
+      tree.querySelectorAll('li[data-path]').forEach(li => {
+        const nameLink = li.querySelector('.name');
+        if (nameLink) nameLink.addEventListener('click', () => {
+          const course = courses.find(c => c.path === li.dataset.path);
+          if (course) addRecentlyOpened(course);
+        });
+      });
+      tree.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => {
+        const cat = d.dataset.cat;
+        if (d.open) collapsed.delete(cat); else collapsed.add(cat);
+        syncExpandLabel();
+      }));
+
+      renderTags();
+      renderCatlist();
+      syncExpandLabel();
+      renderActiveFilters();
+      saveFilterState();
+    }
+
+    function renderActiveFilters() {
+      const chips = [];
+      if (search.value.trim()) chips.push({ type: 'q', label: `“${search.value.trim()}”` });
+      [...activeCategories].forEach(cat => chips.push({ type: 'cat', value: cat, label: cat }));
+      [...selectedTags].forEach(tag => chips.push({ type: 'tag', value: tag, label: tag }));
+      if (dateFrom.value || dateTo.value) chips.push({ type: 'date', label: `Added ${dateFrom.value || 'any'} → ${dateTo.value || 'any'}` });
+      if (sizeMinGB > 0 || sizeMaxGB < librarySizeMaxGB) {
+        chips.push({ type: 'size', label: sizeMaxGB >= librarySizeMaxGB ? `${sizeMinGB.toFixed(1)} GB+` : `${sizeMinGB.toFixed(1)}–${sizeMaxGB.toFixed(1)} GB` });
+      }
+      if (starredOnly) chips.push({ type: 'starred', label: '★ Starred only' });
+      if (dupOnly) chips.push({ type: 'dup', label: 'Possible duplicates' });
+      if (brokenOnly) chips.push({ type: 'broken', label: 'Broken links' });
+      if (notesOnly) chips.push({ type: 'notes', label: '✎ Has notes' });
+
+      if (!chips.length) { activeFiltersEl.style.display = 'none'; activeFiltersEl.innerHTML = ''; return; }
+      activeFiltersEl.style.display = '';
+      activeFiltersEl.innerHTML = chips.map(c => `<span class="fchip">${esc(c.label)}<button type="button" title="Remove this filter">&times;</button></span>`).join('');
+      activeFiltersEl.querySelectorAll('.fchip button').forEach((btn, i) => btn.addEventListener('click', () => removeFilterChip(chips[i])));
+    }
+
+    function removeFilterChip(chip) {
+      if (chip.type === 'q') { search.value = ''; }
+      else if (chip.type === 'cat') { activeCategories.delete(chip.value); }
+      else if (chip.type === 'tag') { selectedTags.delete(chip.value); }
+      else if (chip.type === 'date') { dateFrom.value = ''; dateTo.value = ''; }
+      else if (chip.type === 'size') { sizeMinSlider.value = 0; sizeMaxSlider.value = librarySizeMaxGB; updateSizeSliderUI(); }
+      else if (chip.type === 'starred') { starredOnly = false; starredOnlyBtn.classList.remove('active'); }
+      else if (chip.type === 'dup') { dupOnly = false; dupOnlyBtn.classList.remove('active'); }
+      else if (chip.type === 'broken') { brokenOnly = false; brokenOnlyBtn.classList.remove('active'); }
+      else if (chip.type === 'notes') { notesOnly = false; notesOnlyBtn.classList.remove('active'); }
+      render();
+    }
+
+    function currentCategories() {
+      return [...tree.querySelectorAll('details')].map(d => d.dataset.cat);
+    }
+    function syncExpandLabel() {
+      const cats = currentCategories();
+      const anyOpen = cats.some(c => !collapsed.has(c));
+      expandBtn.textContent = anyOpen ? 'Collapse all' : 'Expand all';
+    }
+
+    expandBtn.addEventListener('click', () => {
+      const cats = currentCategories();
+      const anyOpen = cats.some(c => !collapsed.has(c));
+      if (anyOpen) cats.forEach(c => collapsed.add(c));
+      else collapsed.clear();
+      render();
+    });
+
+    clearBtn.addEventListener('click', () => {
+      search.value = '';
+      selectedTags.clear();
+      activeCategories.clear();
+      dateFrom.value = '';
+      dateTo.value = '';
+      starredOnly = false;
+      dupOnly = false;
+      brokenOnly = false;
+      notesOnly = false;
+      sizeMinSlider.value = 0;
+      sizeMaxSlider.value = librarySizeMaxGB;
+      updateSizeSliderUI();
+      starredOnlyBtn.classList.remove('active');
+      dupOnlyBtn.classList.remove('active');
+      brokenOnlyBtn.classList.remove('active');
+      notesOnlyBtn.classList.remove('active');
+      render();
+      search.focus();
+    });
+
+    document.querySelectorAll('.quickdates button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const days = parseInt(btn.dataset.days, 10);
+        if (!days) { dateFrom.value = ''; dateTo.value = ''; render(); return; }
+        const to = new Date(TODAY + 'T00:00:00');
+        const from = new Date(to);
+        from.setDate(from.getDate() - days);
+        const fmt = d => d.toISOString().slice(0,10);
+        dateFrom.value = fmt(from);
+        dateTo.value = fmt(to);
+        render();
+      });
+    });
+
+    sizeMinSlider.max = librarySizeMaxGB;
+    sizeMaxSlider.max = librarySizeMaxGB;
+    sizeMaxSlider.value = librarySizeMaxGB;
+    const sizeStep = librarySizeMaxGB > 5 ? 0.1 : 0.05;
+    sizeMinSlider.step = sizeStep;
+    sizeMaxSlider.step = sizeStep;
+
+    function updateSizeSliderUI() {
+      const lo = Math.min(parseFloat(sizeMinSlider.value), parseFloat(sizeMaxSlider.value));
+      const hi = Math.max(parseFloat(sizeMinSlider.value), parseFloat(sizeMaxSlider.value));
+      sizeMinGB = lo;
+      sizeMaxGB = hi;
+      const pctLo = librarySizeMaxGB ? (lo / librarySizeMaxGB) * 100 : 0;
+      const pctHi = librarySizeMaxGB ? (hi / librarySizeMaxGB) * 100 : 100;
+      sizeRangeFill.style.left = pctLo + '%';
+      sizeRangeFill.style.right = (100 - pctHi) + '%';
+      sizeMinLabel.textContent = lo.toFixed(1) + ' GB';
+      sizeMaxLabel.textContent = hi >= librarySizeMaxGB ? hi.toFixed(1) + ' GB+' : hi.toFixed(1) + ' GB';
+    }
+    updateSizeSliderUI();
+
+    sizeMinSlider.addEventListener('input', () => { updateSizeSliderUI(); render(); });
+    sizeMaxSlider.addEventListener('input', () => { updateSizeSliderUI(); render(); });
+
+    starredOnlyBtn.addEventListener('click', () => { starredOnly = !starredOnly; starredOnlyBtn.classList.toggle('active', starredOnly); render(); });
+    dupOnlyBtn.addEventListener('click', () => { dupOnly = !dupOnly; dupOnlyBtn.classList.toggle('active', dupOnly); render(); });
+    brokenOnlyBtn.addEventListener('click', () => { brokenOnly = !brokenOnly; brokenOnlyBtn.classList.toggle('active', brokenOnly); render(); });
+    notesOnlyBtn.addEventListener('click', () => { notesOnly = !notesOnly; notesOnlyBtn.classList.toggle('active', notesOnly); render(); });
+
+    surpriseBtn.addEventListener('click', () => {
+      const query = search.value.trim().toLowerCase();
+      const sel = [...selectedTags];
+      const from = dateFrom.value;
+      const to = dateTo.value;
+      const pool = courses.filter(c => passesFilters(c, query, sel, from, to));
+      if (!pool.length) return;
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      collapsed.delete(pick.category);
+      render();
+      requestAnimationFrame(() => {
+        const li = tree.querySelector(`li[data-path="${CSS.escape(pick.path)}"]`);
+        if (li) {
+          li.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          li.classList.add('flash');
+          setTimeout(() => li.classList.remove('flash'), 1600);
+        }
+      });
+    });
+
+    function setMode(mode) {
+      matchMode = mode;
+      modeAll.classList.toggle('active', mode === 'all');
+      modeAny.classList.toggle('active', mode === 'any');
+      render();
+    }
+    modeAll.addEventListener('click', () => setMode('all'));
+    modeAny.addEventListener('click', () => setMode('any'));
+
+    /* ---- filter state: URL hash + localStorage, so views are bookmarkable/shareable
+       and your last filters are remembered when you come back ---- */
+    function currentFilterParams() {
+      const p = new URLSearchParams();
+      if (search.value.trim()) p.set('q', search.value.trim());
+      if (activeCategories.size) p.set('cats', [...activeCategories].join('|'));
+      if (selectedTags.size) p.set('tags', [...selectedTags].join('|'));
+      if (matchMode !== 'all') p.set('mode', matchMode);
+      if (dateFrom.value) p.set('from', dateFrom.value);
+      if (dateTo.value) p.set('to', dateTo.value);
+      if (sizeMinGB > 0) p.set('sizeMin', sizeMinGB);
+      if (sizeMaxGB < librarySizeMaxGB) p.set('sizeMax', sizeMaxGB);
+      if (starredOnly) p.set('starred', '1');
+      if (dupOnly) p.set('dup', '1');
+      if (brokenOnly) p.set('broken', '1');
+      if (sortSel.value !== 'az') p.set('sort', sortSel.value);
+      return p;
+    }
+
+    function applyFilterParams(p) {
+      if (p.has('q')) search.value = p.get('q');
+      if (p.has('cats')) { activeCategories.clear(); p.get('cats').split('|').filter(Boolean).forEach(c => activeCategories.add(c)); }
+      if (p.has('tags')) { selectedTags.clear(); p.get('tags').split('|').filter(Boolean).forEach(t => selectedTags.add(t)); }
+      if (p.has('mode')) { matchMode = p.get('mode') === 'any' ? 'any' : 'all'; modeAll.classList.toggle('active', matchMode === 'all'); modeAny.classList.toggle('active', matchMode === 'any'); }
+      if (p.has('from')) dateFrom.value = p.get('from');
+      if (p.has('to')) dateTo.value = p.get('to');
+      if (p.has('sizeMin') || p.has('sizeMax')) {
+        const lo = p.has('sizeMin') ? parseFloat(p.get('sizeMin')) : 0;
+        const hi = p.has('sizeMax') ? parseFloat(p.get('sizeMax')) : librarySizeMaxGB;
+        sizeMinSlider.value = lo;
+        sizeMaxSlider.value = hi;
+        updateSizeSliderUI();
+      }
+      if (p.get('starred') === '1') { starredOnly = true; starredOnlyBtn.classList.add('active'); }
+      if (p.get('dup') === '1') { dupOnly = true; dupOnlyBtn.classList.add('active'); }
+      if (p.get('broken') === '1') { brokenOnly = true; brokenOnlyBtn.classList.add('active'); }
+      if (p.has('sort')) sortSel.value = p.get('sort');
+    }
+
+    function saveFilterState() {
+      const qs = currentFilterParams().toString();
+      try { localStorage.setItem('cf-filters', qs); } catch (e) {}
+      try { history.replaceState(null, '', qs ? ('#' + qs) : (location.pathname + location.search)); } catch (e) {}
+    }
+
+    function restoreFilterState() {
+      let qs = location.hash ? location.hash.slice(1) : '';
+      let fromHash = !!qs;
+      if (!qs) {
+        try { qs = localStorage.getItem('cf-filters') || ''; } catch (e) { qs = ''; }
+      }
+      if (qs) applyFilterParams(new URLSearchParams(qs));
+      if (fromHash) collapsed.clear();
+    }
+
+    search.addEventListener('input', render);
+    sortSel.addEventListener('change', render);
+    dateFrom.addEventListener('change', render);
+    dateTo.addEventListener('change', render);
+    restoreFilterState();
+    renderRecent();
+    render();
+  </script>
+</body>
+</html>

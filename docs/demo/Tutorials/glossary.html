@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Tutorials - Course Finder - Glossary</title>
+  <style>
+    :root { color-scheme:dark; --bg:#0d0f16; --surface:#161a24; --surface2:#1e2330; --surface3:#252c3d; --text:#f0f3fa; --muted:#9aa5b8; --line:#2c3345; --accent:#7c9dff; --accent-soft:#7c9dff22; --good:#5fd6a0; --good-soft:#5fd6a022; --warn:#f2b84b; --warn-soft:#f2b84b22; --bad:#ff7d7d; --bad-soft:#ff7d7d22; }
+    @media (prefers-color-scheme: light) { :root { color-scheme:light; --bg:#f3f5fa; --surface:#fff; --surface2:#eef1f8; --surface3:#e4e9f4; --text:#182033; --muted:#5a6580; --line:#dbe1ef; --accent:#3d63d6; --accent-soft:#3d63d61a; --good:#1f9a6b; --good-soft:#1f9a6b1a; --warn:#a9720c; --warn-soft:#a9720c1a; --bad:#c53a3a; --bad-soft:#c53a3a1a; } }
+    :root[data-theme="dark"]  { color-scheme:dark;  --bg:#0d0f16; --surface:#161a24; --surface2:#1e2330; --surface3:#252c3d; --text:#f0f3fa; --muted:#9aa5b8; --line:#2c3345; --accent:#7c9dff; --accent-soft:#7c9dff22; --good:#5fd6a0; --good-soft:#5fd6a022; --warn:#f2b84b; --warn-soft:#f2b84b22; --bad:#ff7d7d; --bad-soft:#ff7d7d22; }
+    :root[data-theme="light"] { color-scheme:light; --bg:#f3f5fa; --surface:#fff; --surface2:#eef1f8; --surface3:#e4e9f4; --text:#182033; --muted:#5a6580; --line:#dbe1ef; --accent:#3d63d6; --accent-soft:#3d63d61a; --good:#1f9a6b; --good-soft:#1f9a6b1a; --warn:#a9720c; --warn-soft:#a9720c1a; --bad:#c53a3a; --bad-soft:#c53a3a1a; } }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    a { color:inherit; }
+    .topbar { position:sticky; top:0; z-index:20; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 24px; background:var(--surface); border-bottom:1px solid var(--line); }
+    .topbar h1 { font-size:1.15rem; margin:0; }
+    .back { color:var(--accent); text-decoration:none; font-size:.85rem; }
+    .back:hover { text-decoration:underline; }
+    #theme { border:1px solid var(--line); border-radius:999px; background:var(--surface2); color:var(--text); padding:7px 14px; cursor:pointer; font:inherit; font-size:.82rem; }
+    #theme:hover { border-color:var(--accent); }
+    main { max-width:980px; margin:0 auto; padding:24px 24px 64px; }
+    .intro { color:var(--muted); font-size:.88rem; margin:0 0 20px; }
+    #search { width:100%; padding:13px 15px; border:1px solid var(--line); border-radius:10px; background:var(--surface); color:var(--text); font:inherit; margin-bottom:28px; }
+    #search:focus { outline:2px solid var(--accent); outline-offset:1px; }
+    section.block { margin-bottom:36px; }
+    section.block h2 { font-size:1rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0 0 14px; }
+    .catgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px; }
+    .catcard { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px; text-decoration:none; display:block; cursor:pointer; transition:border-color .15s; }
+    .catcard:hover { border-color:var(--accent); }
+    .catcard .chead { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+    .catcard .dot { width:10px; height:10px; border-radius:50%; flex:none; }
+    .catcard .cname { font-weight:600; flex:1; }
+    .catcard .ccount { color:var(--muted); font-size:.78rem; white-space:nowrap; }
+    .catcard .cdesc { color:var(--muted); font-size:.85rem; }
+    .taggroup { margin-bottom:18px; }
+    .taggroup h3 { color:var(--accent); font-size:.74rem; text-transform:uppercase; letter-spacing:.06em; margin:0 0 8px; }
+    .tagitem { display:flex; gap:14px; align-items:baseline; padding:8px 0; border-top:1px solid var(--line); text-decoration:none; cursor:pointer; }
+    .tagitem:hover .tname { color:var(--accent); }
+    .tagitem:first-child { border-top:0; }
+    .tagitem .tname { font-weight:600; width:11rem; flex:none; overflow-wrap:anywhere; }
+    .tagitem .tcount { color:var(--muted); font-size:.74rem; margin-left:6px; font-weight:400; }
+    .tagitem .tdesc { color:var(--muted); font-size:.85rem; flex:1; }
+    .empty { color:var(--muted); padding:24px 0; text-align:center; }
+    @media (max-width:640px) {
+      .tagitem { flex-direction:column; gap:2px; }
+      .tagitem .tname { width:auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="back" href="course-finder.html">&larr; Back to Course Finder</a>
+    <h1>AI Tutorials - Course Finder &mdash; Glossary</h1>
+    <button id="theme" type="button">Theme</button>
+  </div>
+  <main>
+    <p class="intro">Every category and tag used in the dashboard, with a short explanation of what it covers.</p>
+    <input id="search" type="search" placeholder="Search categories or tags..." autocomplete="off">
+    <section class="block">
+      <h2>Categories</h2>
+      <div id="catBlock" class="catgrid"></div>
+    </section>
+    <section class="block">
+      <h2>Tags</h2>
+      <div id="tagBlock"></div>
+    </section>
+  </main>
+  <script>
+    const DATA = {"categories":[{"name":"Agents","count":3,"desc":"Systems that decide and act using tools."},{"name":"Automation","count":3,"desc":"Turning repeated tasks into workflows that run themselves."},{"name":"Building Apps","count":3,"desc":"Making real software with AI help and APIs."},{"name":"Foundations","count":2,"desc":"What AI is, what it can't do, and how to use it safely."},{"name":"Prompting","count":3,"desc":"Getting reliable results by writing better instructions."},{"name":"Specializing","count":2,"desc":"Going deep on one area such as RAG or voice."}],"tags":[{"name":"API","group":"Building Apps","desc":"Courses about API.","count":1},{"name":"Agent Design","group":"Agents","desc":"Courses about Agent Design.","count":1},{"name":"Claude","group":"Automation","desc":"Courses about Claude.","count":1},{"name":"Cursor","group":"Building Apps","desc":"Courses about Cursor.","count":1},{"name":"Evaluation","group":"Agents","desc":"Courses about Evaluation.","count":1},{"name":"LLMs","group":"Foundations","desc":"Courses about LLMs.","count":1},{"name":"MCP","group":"Agents","desc":"Courses about MCP.","count":1},{"name":"PostgreSQL","group":"Building Apps","desc":"Courses about PostgreSQL.","count":1},{"name":"Privacy","group":"Foundations","desc":"Courses about Privacy.","count":1},{"name":"Prompt Engineering","group":"Prompting","desc":"Courses about Prompt Engineering.","count":1},{"name":"Python","group":"Automation","desc":"Courses about Python.","count":1},{"name":"RAG","group":"Specializing","desc":"Courses about RAG.","count":1},{"name":"Structured Output","group":"Prompting","desc":"Courses about Structured Output.","count":1},{"name":"Templates","group":"Prompting","desc":"Courses about Templates.","count":1},{"name":"Voice","group":"Specializing","desc":"Courses about Voice.","count":1},{"name":"n8n","group":"Automation","desc":"Courses about n8n.","count":1}]};
+    const catColors = ['#7c9dff','#5fd6a0','#f2b84b','#e97fb3','#61c9e8','#c58bff','#ff9166','#8fd15a'];
+    const categoryColor = i => catColors[i % catColors.length];
+    const esc = value => String(value).replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+
+    const themeBtn = document.getElementById('theme');
+    const themes = ['auto','light','dark'];
+    let themeIdx = 0;
+    try { const s = localStorage.getItem('cf-theme'); if (s && themes.includes(s)) themeIdx = themes.indexOf(s); } catch (e) {}
+    function applyTheme() {
+      const t = themes[themeIdx];
+      if (t === 'auto') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', t);
+      themeBtn.textContent = 'Theme: ' + t.charAt(0).toUpperCase() + t.slice(1);
+      try { localStorage.setItem('cf-theme', t); } catch (e) {}
+    }
+    themeBtn.addEventListener('click', () => { themeIdx = (themeIdx + 1) % themes.length; applyTheme(); });
+    applyTheme();
+
+    const search = document.getElementById('search');
+    const catBlock = document.getElementById('catBlock');
+    const tagBlock = document.getElementById('tagBlock');
+
+    function catHref(name) {
+      const p = new URLSearchParams();
+      p.set('cats', name);
+      return 'course-finder.html#' + p.toString();
+    }
+    function tagHref(name) {
+      const p = new URLSearchParams();
+      p.set('tags', name);
+      return 'course-finder.html#' + p.toString();
+    }
+
+    function render() {
+      const q = search.value.trim().toLowerCase();
+
+      const cats = DATA.categories.filter(c => !q || c.name.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q));
+      catBlock.innerHTML = cats.map(c => {
+        const idx = DATA.categories.indexOf(c);
+        return `<a class="catcard" href="${catHref(c.name)}" title="View ${esc(c.name)} courses in the dashboard"><div class="chead"><span class="dot" style="background:${categoryColor(idx)}"></span><span class="cname">${esc(c.name)}</span><span class="ccount">${c.count} course${c.count === 1 ? '' : 's'}</span></div><div class="cdesc">${esc(c.desc)}</div></a>`;
+      }).join('') || '<div class="empty">No categories match.</div>';
+
+      const tags = DATA.tags.filter(t => !q || t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q));
+      const groups = new Map();
+      tags.forEach(t => { if (!groups.has(t.group)) groups.set(t.group, []); groups.get(t.group).push(t); });
+      tagBlock.innerHTML = [...groups].sort((a,b) => a[0].localeCompare(b[0])).map(([group, items]) =>
+        `<div class="taggroup"><h3>${esc(group)}</h3>${items.map(t =>
+          `<a class="tagitem" href="${tagHref(t.name)}" title="View courses tagged ${esc(t.name)} in the dashboard"><span class="tname">${esc(t.name)}<span class="tcount">${t.count}</span></span><span class="tdesc">${esc(t.desc)}</span></a>`
+        ).join('')}</div>`
+      ).join('') || '<div class="empty">No tags match.</div>';
+    }
+
+    search.addEventListener('input', render);
+    render();
+  </script>
+</body>
+</html>
